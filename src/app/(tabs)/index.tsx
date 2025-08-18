@@ -109,27 +109,37 @@ export default function HomeScreen() {
 
   // ... остальной код остается таким же ...
   const renderTrackItem = ({ item, index }) => (
-    <Link href={{
-      pathname: "/(player)/index",
-      params: { track: JSON.stringify(item) }
-    }} asChild>
-      <TouchableOpacity className="flex-row items-center px-4 py-3 active:bg-gray-800">
-        <Text className="text-gray-400 w-6 text-center mr-3">{index + 1}</Text>
-        <Image
-          source={{ uri: item.album.images[0]?.url }}
-          className="w-12 h-12 rounded mr-3"
-        />
-        <View className="flex-1 mr-3">
-          <Text className="text-white font-medium" numberOfLines={1}>{item.name}</Text>
-          <Text className="text-gray-400 text-sm" numberOfLines={1}>
-            {item.artists.map(a => a.name).join(", ")}
-          </Text>
-        </View>
-        <Text className="text-gray-400 text-sm">
-          {msToMinutesSeconds(item.duration_ms)}
+    <Link
+    href={{
+      pathname: "/(player)",
+      params: {
+        track: JSON.stringify({
+          id: item.id,
+          name: item.name,
+          artists: item.artists.map(a => a.name),
+          preview_url: item.preview_url,
+          image: item.album.images[0]?.url,
+          duration_ms: item.duration_ms,
+        }),
+      },
+    }}
+    asChild
+  >
+    <TouchableOpacity className="flex-row items-center px-4 py-3 active:bg-gray-800">
+      <Text className="text-gray-400 w-6 text-center mr-3">{index + 1}</Text>
+      <Image source={{ uri: item.album.images[0]?.url }} className="w-12 h-12 rounded mr-3" />
+      <View className="flex-1 mr-3">
+        <Text className="text-white font-medium" numberOfLines={1}>{item.name}</Text>
+        <Text className="text-gray-400 text-sm" numberOfLines={1}>
+          {item.artists.map(a => a.name).join(", ")}
         </Text>
-      </TouchableOpacity>
-    </Link>
+      </View>
+      <Text className="text-gray-400 text-sm">
+        {msToMinutesSeconds(item.duration_ms)}
+      </Text>
+    </TouchableOpacity>
+  </Link>
+  
 
   );
 
